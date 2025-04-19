@@ -23,13 +23,13 @@ You can build "layers" of reminders:
 {
   "kind": "mail",
   "process_after": 24,
-  "min_interval": 20,
+  "min_interval": 30,
   "data": "..."
 }
 {
   "kind": "bulksms",
   "process_after": 72,
-  "min_interval": 70,
+  "min_interval": 72,
   "data": "..."
 }
 {
