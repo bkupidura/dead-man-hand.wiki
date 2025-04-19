@@ -7,6 +7,7 @@
 * [Configuration][configuration]
 * [Execute plugins][execute-plugins]
 * [CLI][cli]
+* [Use cases][use-cases]
 
 [home]: https://github.com/bkupidura/dead-man-hand/wiki
 [action]: https://github.com/bkupidura/dead-man-hand/wiki/Action
@@ -16,3 +17,4 @@
 [configuration]: https://github.com/bkupidura/dead-man-hand/wiki/Configuration
 [execute-plugins]: https://github.com/bkupidura/dead-man-hand/wiki/Execute-plugins
 [cli]: https://github.com/bkupidura/dead-man-hand/wiki/CLI
+[use-cases]: https://github.com/bkupidura/dead-man-hand/wiki/Use-cases
