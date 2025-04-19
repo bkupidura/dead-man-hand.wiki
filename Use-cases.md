@@ -1,6 +1,8 @@
 # Inform *someone* that you are not reachable (possibly dead)
 `DMH` can be used to inform *someone*, that you didnt log for long period of time - and possibly you are dead or need lawyer.
 
+It might also trigger action in some external system e.g. publish some blog post, publish message in social media or restart your server to ensure that your data stays encrypted.
+
 # Safeguard message delivery
 Can be us used as safeguard mechanism for whistleblowers, journalists or activists. When you are missing, release **EVERYTHING**.
 
