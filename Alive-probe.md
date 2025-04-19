@@ -37,5 +37,5 @@ You can build "layers" of reminders:
   "process_after": 168,
   "min_interval": 168,
   "data": "..."
-
+}
 ```
