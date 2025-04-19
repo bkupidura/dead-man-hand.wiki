@@ -6,7 +6,7 @@ If action have `min_interval` set to value bigger than `0`, action will be execu
 
 `{..., "process_after": 10, "min_interval": 6}` - action will be executed first time after 10 hours from last seen, and then every 6 hours.
 
-### Payload
+## Payload
 ```
 {
   "kind": "bulksms",
