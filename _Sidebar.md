@@ -5,6 +5,7 @@
 * [Vault][vault]
 * [Configuration][configuration]
 * [Execute plugins][execute-plugins]
+* [CLI][cli]
 
 [home]: https://github.com/bkupidura/dead-man-hand/wiki
 [action]: https://github.com/bkupidura/dead-man-hand/wiki/Action
@@ -12,3 +13,4 @@
 [vault]: https://github.com/bkupidura/dead-man-hand/wiki/Vault
 [configuration]: https://github.com/bkupidura/dead-man-hand/wiki/Configuration
 [execute-plugins]: https://github.com/bkupidura/dead-man-hand/wiki/Execute-plugins
+[cli]: https://github.com/bkupidura/dead-man-hand/wiki/CLI
