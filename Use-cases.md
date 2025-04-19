@@ -37,3 +37,4 @@ route:
 ```
 dmh-cli action add --kind mail --process-after 1 --min-interval 6 --data '{"message": "Monitoring stack is down, please investigate.", "subject": "DMH detected monitoring down", "destination": ["email@address.com"]}'
 ```
+* When Prometheus/Alertmanager will stop sending alert to `DMH` `/api/alive` it means that something breaks and you would receive notification.
