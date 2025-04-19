@@ -2,7 +2,7 @@
 `DMH` can be used to inform *someone*, that you didnt log for long period of time - and possibly you are dead or need lawyer.
 
 # Safeguard message delivery
-Can be us used as safeguard mechanism for whistleblowers, journalist or activists. When you are missing, release **EVERYTHING**.
+Can be us used as safeguard mechanism for whistleblowers, journalists or activists. When you are missing, release **EVERYTHING**.
 
 Side note:
 * In that case **ALWAYS** host `DMH` and `Vault` on different servers/environments
