@@ -1,6 +1,7 @@
 # Documentation
 * [Home][home]
 * [Action][action]
+* [Alive probe][alive-probe]
 * [DMH][dmh]
 * [Vault][vault]
 * [Configuration][configuration]
@@ -9,6 +10,7 @@
 
 [home]: https://github.com/bkupidura/dead-man-hand/wiki
 [action]: https://github.com/bkupidura/dead-man-hand/wiki/Action
+[alive-probe]: https://github.com/bkupidura/dead-man-hand/wiki/Alive-probe
 [dmh]: https://github.com/bkupidura/dead-man-hand/wiki/DMH
 [vault]: https://github.com/bkupidura/dead-man-hand/wiki/Vault
 [configuration]: https://github.com/bkupidura/dead-man-hand/wiki/Configuration
