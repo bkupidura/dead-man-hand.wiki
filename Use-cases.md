@@ -10,7 +10,7 @@ Side note:
 * In that case **ALWAYS** host `DMH` and `Vault` on different servers/environments
 * **Dont use active `actions`(mail, sms, ...) to ask if you are still alive** - those actions can be intercepted and then used to confirm that you are alive (when its not a case anymore). Find other way to inform `DMH` about your state, ex. visit `http://dmh-domain/api/alive` on your own.
 * Dont host `DMH` or `Vault` in your home/office. Nobody should be aware that `DMH` is in use.
-* Before depending on `DMH` **PLEASE DO SOME TESTING**.
+* Before depending on `DMH`, **PLEASE DO SOME TESTING**.
 
 # Dead-man-switch for other services
 `DMH` can be used not only for humans, but it can detect other service unavailability.
