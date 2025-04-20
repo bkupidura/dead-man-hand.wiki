@@ -1,3 +1,9 @@
+All config options can be provided as environment variables.
+
+`DMH_REMOTE_VAULT__URL -> remote_vault.url`
+
+`DMH_COMPONETS = "dmh," -> componets=["dmh"]`
+
 # DMH config
 ```
 components:
