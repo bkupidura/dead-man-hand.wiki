@@ -5,7 +5,7 @@ Easiest way to achive that is to visit `http://dmh-domain/api/alive`.
 `/api/alive` will update both `DMH` and `Vault` `LastSeen` information.
 
 ## Reminders
-If you need automated way to send you reminder that you need to confirm that you are still alive, just use regular `actions`:
+If you need automated way to send you reminder to visit `/api/alive`, just use regular `actions`:
 
 ```
 {
