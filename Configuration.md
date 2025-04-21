@@ -14,6 +14,9 @@ state:
 remote_vault:
   client_uuid: random-uuid-dont-copy # generate new, random, UUID
   url: http://127.0.0.1:8080
+# how to treat `Action.ProcessAfter`, `Action.MinInterval` - supported values 'minute', 'hour'
+action:
+  process_unit: hour
 # configuration for all execute plugins
 execute:
   plugin:
@@ -38,6 +41,9 @@ vault:
   # key used to encrypt vault data at-rest - `age-keygen` to generate new private key
   key: AGE-SECRET-KEY-1DM8K50X86KHCPQ3PPZ52PVLJLMGDCGMA0WMGD406SGLJ2JAN7R4S2GLM6W
   file: vault.json # where to save vault data
+# how to treat `Secret.ProcessAfter` - supported values 'minute', 'hour'
+action:
+  process_unit: hour
 ```
 
 # DMH+Vault config (NOT RECOMENDANTED)
@@ -55,6 +61,9 @@ state:
 remote_vault:
   client_uuid: random-uuid-dont-copy # generate new, random, UUID
   url: http://127.0.0.1:8080
+# how to treat `Action.ProcessAfter`, `Action.MinInterval`, `Secret.ProcessAfter` - supported values 'minute', 'hour'
+action:
+  process_unit: hour
 # configuration for all execute plugins
 execute:
   plugin:
