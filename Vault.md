@@ -10,9 +10,3 @@ To ensure private keys can be fetched only when user is considered dead, `Vault`
 Vault will `release` secret when user was `LastSeen` `ProcessAfter` number of `action.process_after` (default hours) ago. Each action have unique secret, each secret can have different `ProcessAfter`.
 
 Only `released` secrets can be fetched/deleted.
-
-## API
-```
-/api/vault/alive/{clientUUID} - updates `Vault` `LastSeen` for a client (`DMH` instance)
-/api/vault/store/{clientUUID}/{secretUUID} - create, get, delete vault secret
-```
