@@ -1,6 +1,6 @@
 `DMH` and `Vault` needs to be informed that you are still there to be able to execute action when you would be dead.
 
-Easiest way to achive that is to visit `http://dmh-domain/api/alive`.
+Easiest way to achive that is to visit `https://dmh-domain/api/alive`.
 
 `/api/alive` will update both `DMH` and `Vault` `LastSeen` information.
 
