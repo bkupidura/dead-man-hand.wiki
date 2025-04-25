@@ -13,7 +13,7 @@ state:
 # address to vault
 remote_vault:
   client_uuid: random-uuid-dont-copy # generate new, random, UUID
-  url: http://127.0.0.1:8080
+  url: https://remote-vault-url
 # how to treat `Action.ProcessAfter`, `Action.MinInterval` - supported values 'minute', 'hour'
 action:
   process_unit: hour
