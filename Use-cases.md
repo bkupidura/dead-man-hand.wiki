@@ -18,7 +18,14 @@ Side note:
 Most common usecase would be "monitoring for monitoring". Imagine that you are hosting monitoring for your infrastructure. How would you know, that your monitoring is dead?
 
 ## Prometheus / Victoria-metrics
-* Configure Prometheus alert which is always firing (PromQL: `vector(1)`)
+* Configure Prometheus alert which is always firing
+```
+  - alert: Watchdog
+    expr: scalar(1)
+    labels:
+      service: dmh-watchdog
+      severity: info
+```
 * Configure Alertmanager route:
 ```
 receivers:
