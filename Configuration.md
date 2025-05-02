@@ -9,7 +9,7 @@ All config options can be provided as environment variables.
 components:
   - dmh
 state:
-  file: state.json # where to save dmh data
+  file: /data/state.json # where to save dmh data
 # address to vault
 remote_vault:
   client_uuid: random-uuid-dont-copy # generate new, random, UUID
@@ -40,7 +40,7 @@ components:
 vault:
   # key used to encrypt vault data at-rest - `age-keygen` to generate new private key
   key: AGE-SECRET-KEY-1DM8K50X86KHCPQ3PPZ52PVLJLMGDCGMA0WMGD406SGLJ2JAN7R4S2GLM6W
-  file: vault.json # where to save vault data
+  file: /data/vault.json # where to save vault data
 # how to treat `Secret.ProcessAfter` - supported values 'minute', 'hour'
 action:
   process_unit: hour
@@ -54,9 +54,9 @@ components:
 vault:
   # key used to encrypt vault data at-rest - `age-keygen` to generate new private key
   key: AGE-SECRET-KEY-1DM8K50X86KHCPQ3PPZ52PVLJLMGDCGMA0WMGD406SGLJ2JAN7R4S2GLM6W
-  file: vault.json # where to save vault data
+  file: /data/vault.json # where to save vault data
 state:
-  file: state.json # where to save dmh data
+  file: /data/state.json # where to save dmh data
 # address to vault
 remote_vault:
   client_uuid: random-uuid-dont-copy # generate new, random, UUID
