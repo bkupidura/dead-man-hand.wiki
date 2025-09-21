@@ -44,4 +44,4 @@ Endpoint used to get secret from `Vault`.
 Endpoint used to create new secret.
 
 ## DELETE /api/vault/store/{clientUUID}/{secretUUID}
-Endpoint used to deelete secret.
+Endpoint used to delete secret.
