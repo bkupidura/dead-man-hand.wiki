@@ -47,7 +47,7 @@ action:
 ```
 
 # DMH+Vault config (NOT RECOMMENDED)
-Running DMH+Vault together is not recommended. This is not safe, as attacker gaining access to system gets access to both components. This defeats whole DMH security/privacy.
+Running DMH+Vault together is not recommended. This is not safe, as attacker gaining access to system gets access to both components. **This defeats whole DMH security/privacy.** USE ONLY FOR TESTING.
 ```
 components:
   - vault
