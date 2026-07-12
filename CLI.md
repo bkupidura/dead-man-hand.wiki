@@ -18,6 +18,8 @@ Add new action to `DMH`, `data` parameter will be encrypted.
 ```
 % dmh-cli action add --comment comment --kind bulksms --process-after 10 --data '{"message": "some secret message", "destination": ["+48123"]}'
 Action added successfully
+```
+```
 $ cat actions.yaml
 - kind: dummy
   data: '{"message": "test nested"}'
@@ -67,6 +69,8 @@ Perform action test.
 ```
 % dmh-cli action test --kind dummy --data '{"message": "test"}'
 Action tested successfully
+```
+```
 $ cat actions.yaml
 - kind: dummy
   data: '{"message": "test nested"}'
