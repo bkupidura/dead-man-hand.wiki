@@ -18,6 +18,20 @@ Add new action to `DMH`, `data` parameter will be encrypted.
 ```
 % dmh-cli action add --comment comment --kind bulksms --process-after 10 --data '{"message": "some secret message", "destination": ["+48123"]}'
 Action added successfully
+$ cat actions.yaml
+- kind: dummy
+  data: '{"message": "test nested"}'
+  process_after: 1
+  min_interval: 0
+  comment: test with nestes json in yaml
+- kind: dummy
+  data:
+    message: test nice yaml
+  process_after: 2
+  min_interval: 1
+  comment: test with nice yaml
+$ dmh-cli action add -f actions.yaml
+Actions added successfully
 ```
 ### list / ls
 List all stored actions from `DMH`.
@@ -53,4 +67,19 @@ Perform action test.
 ```
 % dmh-cli action test --kind dummy --data '{"message": "test"}'
 Action tested successfully
+$ cat actions.yaml
+- kind: dummy
+  data: '{"message": "test nested"}'
+  process_after: 1
+  min_interval: 0
+  comment: test with nestes json in yaml
+- kind: dummy
+  data:
+    message: test nice yaml
+  process_after: 2
+  min_interval: 1
+  comment: test with nice yaml
+$ dmh-cli action test -f actions.yaml
+Actions tested successfully
+```
 ```
