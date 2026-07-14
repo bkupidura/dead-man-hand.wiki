@@ -1,6 +1,6 @@
 # Documentation
 * [Home][home]
-* [Security] [security]
+* [Security][security]
 * [Action][action]
 * [Alive probe][alive-probe]
 * [DMH][dmh]
