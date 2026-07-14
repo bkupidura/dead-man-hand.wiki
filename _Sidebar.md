@@ -1,5 +1,6 @@
 # Documentation
 * [Home][home]
+* [Security] [security]
 * [Action][action]
 * [Alive probe][alive-probe]
 * [DMH][dmh]
@@ -11,6 +12,7 @@
 * [Use cases][use-cases]
 
 [home]: https://github.com/bkupidura/dead-man-hand/wiki
+[security]: https://github.com/bkupidura/dead-man-hand/wiki/Security
 [action]: https://github.com/bkupidura/dead-man-hand/wiki/Action
 [alive-probe]: https://github.com/bkupidura/dead-man-hand/wiki/Alive-probe
 [dmh]: https://github.com/bkupidura/dead-man-hand/wiki/DMH
