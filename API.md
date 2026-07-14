@@ -35,7 +35,7 @@ Endpoint used to delete action.
 # Vault component endpoints
 
 ## GET /api/vault/alive/{clientUUID}
-Endpoint used to update `LastSeen` in `Vault` (its automatically called when user visits `/api/alive`).
+Endpoint used to update `LastSeen` in `Vault` (its automatically called when user visits `/api/alive` in `DMH`).
 
 ## GET /api/vault/store/{clientUUID}/{secretUUID}
 Endpoint used to get secret from `Vault`.
