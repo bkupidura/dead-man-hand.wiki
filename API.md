@@ -10,7 +10,7 @@ Endpoint which might be used for livenesss probe.
 Prometheus metrics endpoint.
 
 ## GET /debug
-Go profiler endpoint. This endpoint is disabled by default. Add `debug: true` to `DMH` config to enable.
+Go profiler endpoint. This endpoint is disabled by default. Add `debug: true` to config to enable.
 
 # DMH component endpoints
 
