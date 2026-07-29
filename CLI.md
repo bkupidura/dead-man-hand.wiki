@@ -6,6 +6,12 @@ If you need to install it manually:
 - Run `make build` (inside `cmd` subdirectory you would find `dmh-cli` binary).
 
 # Usage
+## Global flags
+`--server`/`-s` sets the `DMH` HTTP address (default `http://127.0.0.1:8080`). `--token`/`-t` sets the bearer token used to authenticate requests (can also be set with `DMH_TOKEN` env variable). Required unless the server has `auth.enabled: false`.
+```
+% dmh-cli --server https://dmh-domain --token <bearer-token> action ls
+```
+
 ## alive subcommand
 Update `DMH` and `Vault` `LastSeen` information
 ```
@@ -70,6 +76,7 @@ Perform action test.
 % dmh-cli action test --kind dummy --data '{"message": "test"}'
 Action tested successfully
 ```
+**WARNING: with `--file`, ALL actions from the file are executed immediately - only use this on actions you actually want to run right now.**
 ```
 $ cat actions.yaml
 - kind: dummy
@@ -86,4 +93,25 @@ $ cat actions.yaml
 $ dmh-cli action test -f actions.yaml
 Actions tested successfully
 ```
+
+## crypt subcommand
+Key/token generation helpers - none of these talk to the `DMH` server, they just print material you paste into your config.
+### generate-bearer
+Generate a new bearer token. Put `sha256` under `auth.bearer.token[].hash` in `DMH` config, and use the plaintext token as `--token`/`DMH_TOKEN` for `dmh-cli` or as `Authorization: Bearer <token>` header.
+```
+% dmh-cli crypt generate-bearer
+BearerToken: <plaintext-token>
+SHA256: <hex-encoded-sha256-of-token>
+```
+### generate-signed-secret
+Generate a new signed URL secret for `auth.signed_url.secret`.
+```
+% dmh-cli crypt generate-signed-secret
+SignedURLSecret: <secret>
+```
+### generate-age-key
+Generate a new [age](https://github.com/FiloSottile/age) private key for `vault.key` (alternative to `age-keygen`).
+```
+% dmh-cli crypt generate-age-key
+PrivateKey: AGE-SECRET-KEY-...
 ```
