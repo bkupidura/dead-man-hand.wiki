@@ -8,7 +8,7 @@ Can be us used as safeguard mechanism for whistleblowers, journalists or activis
 
 Side note:
 * In that case **ALWAYS** host `DMH` and `Vault` on different servers/environments
-* **Dont use active `actions`(mail, sms, ...) to ask if you are still alive** - those actions can be intercepted and then used to confirm that you are alive (when its not a case anymore). Find other way to inform `DMH` about your state, ex. visit `https://dmh-domain/api/alive` on your own.
+* **Dont use active `actions`(mail, sms, ...) to ask if you are still alive** - those actions can be intercepted and then used to confirm that you are alive (when its not a case anymore). Find other way to inform `DMH` about your state.
 * Dont host `DMH` or `Vault` in your home/office. Nobody should be aware that `DMH` is in use.
 * Before depending on `DMH`, **PLEASE DO SOME TESTING**.
 
@@ -26,7 +26,7 @@ Most common usecase would be "monitoring for monitoring". Imagine that you are h
       service: dmh-watchdog
       severity: info
 ```
-* Configure Alertmanager route:
+* Configure Alertmanager route. `/api/alive` requires authentication like any other `DMH` endpoint - either put `alive`/`api:alive` in `auth.anonymous_scope`, or give Alertmanager a bearer token scoped only for it:
 ```
 receivers:
 - name: dmh
@@ -34,6 +34,9 @@ receivers:
   - send_resolved: false
     timeout: 3s
     url: http://dmh.monitoring:8080/api/alive
+    http_config:
+      authorization:
+        credentials: <bearer-token-scoped-to-alive-only>
 route:
   [...]
   routes:
@@ -42,8 +45,8 @@ route:
     receiver: dmh
     repeat_interval: 5m
 ```
-* Add notification action:
+* Add notification action (`--token`/`-t`, or `DMH_TOKEN` env variable, needed unless `auth.enabled: false`):
 ```
-dmh-cli action add --kind mail --process-after 1 --min-interval 6 --data '{"message": "Monitoring stack is down, please investigate.", "subject": "DMH detected monitoring down", "destination": ["email@address.com"]}'
+dmh-cli action add --token <bearer-token> --kind mail --process-after 1 --min-interval 6 --data '{"message": "Monitoring stack is down, please investigate.", "subject": "DMH detected monitoring down", "destination": ["email@address.com"]}'
 ```
 * When Prometheus/Alertmanager will stop sending alert to `DMH` `/api/alive` it means that something breaks and you would receive notification.
