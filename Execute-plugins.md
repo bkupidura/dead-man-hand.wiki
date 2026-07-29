@@ -93,3 +93,36 @@ execute:
 
 ## CLI
 `dmh-cli action add --kind bulksms --process-after 10 --data '{"message": "some message", "destination": ["+4812345", "+1123456"]}'`
+
+# exec
+Exec plugin runs a local binary/script directly via `os/exec`, with **no shell involved** - no pipes, redirects, or shell metacharacter interpretation. `allowed_paths`/`denied_paths` restrict which paths can run - see `Security` page, leaving both unset allows any path. The official image is Alpine-based (includes `/bin/sh` and busybox tools) - if your script needs something beyond that, build your own image `FROM ghcr.io/bkupidura/dead-man-hand:latest` and install it there.
+
+## Config
+```
+execute:
+  plugin:
+    exec:
+      allowed_paths:
+        - "/opt/dmh-scripts/wipe-disk.sh" # wipes only the disk passed via --disk
+      denied_paths:
+        - "/opt/dmh-scripts/wipe-everything.sh" # wipes the whole host, kept out even though it lives next to the allowed script
+      max_timeout: 300
+```
+An entry is either an exact path, or a directory prefix ending in `/`. `max_timeout` (seconds) caps the per-action `timeout` below, defaults to 300 if unset.
+
+## Payload
+```
+{
+  "path": "/opt/dmh-scripts/wipe-disk.sh",
+  "args": ["--disk", "/dev/sdb", "--confirm"],
+  "env": {"WIPE_METHOD": "shred"},
+  "inherit_env": false,
+  "timeout": 30,
+  "exit_code": [0],
+  "output_regex": "^disk wiped$"
+}
+```
+`path` must be an absolute path. The process gets an empty environment unless `inherit_env: true` is set (`env` is then applied on top of DMH's own environment). `timeout` (seconds) is capped at `execute.plugin.exec.max_timeout` (see Config, defaults to 300).
+
+## CLI
+`dmh-cli action add --kind exec --process-after 10 --data '{"path": "/opt/dmh-scripts/wipe-disk.sh", "args": ["--disk", "/dev/sdb", "--confirm"], "timeout": 30, "exit_code": [0]}'`
