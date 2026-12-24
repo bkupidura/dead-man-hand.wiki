@@ -1,7 +1,7 @@
 `DMH` is main component of `dead-man-hand` which implements whole logic.
 
 It is responsible for:
-- Storing encrypted actions
+- Storing encrypted actions (each action is encrypted with unique post-quantum ML-KEM-768 + X25519 age key)
 - Uploading private encryption keys to Vault
 - Get private encryption keys from Vault
 - Delete private encryption keys from Vault (when action was executed)

@@ -51,12 +51,12 @@ List all stored actions from `DMH`.
     "process_after": 10,
     "min_interval": 0,
     "comment": "comment",
-    "data": "YWdlLWVuY3J5cHRpb24ub3JnL3YxCi0+IFgyNTUxOSBqeVVXWmN2c0kxVFlycWdlcjhOQWtRN24vS0JqUFdjZ3pseW9kdDkxbldNCmd1Q1hjejVEaWJpL1hVU25rTC81MkRQcDEyY3JVbjg1OEJNRjRsaHgxdTAKLS0tIE5BaWNWT0k0SHN4Y0dUeWVWTHdlMEhMc0xVU2gwUkVPT0FvTGhvb3FCdG8KISgQKJJ+m+7oCy8V7RlSFARNYUOzBbGVmd92wdxZA71k3PoIxpXopKfY5vnTNlGj2cVnXuSYe3BJOLSM5GCAOQwDt4QXlIheQSVu5FHS",
+    "data": "YWdlLWVuY3J5cHRpb24ub3JnL3YxCi0+IG1sa2VtNzY4eDI1NTE5IC...",
     "uuid": "b9a95651-2cd6-4d73-9b95-eed96c151174",
     "processed": 0,
     "last_run": "0001-01-01T00:00:00Z"",
     "encryption": {
-      "kind": "X25519",
+      "kind": "mlkem768x25519",
       "vault_url": "http://127.0.0.1:8080/api/vault/store/random-uuid-dont-copy/b9a95651-2cd6-4d73-9b95-eed96c151174"
     }
   }
@@ -110,8 +110,14 @@ Generate a new signed URL secret for `auth.signed_url.secret`.
 SignedURLSecret: <secret>
 ```
 ### generate-age-key
-Generate a new [age](https://github.com/FiloSottile/age) private key for `vault.key` (alternative to `age-keygen`).
+Generate a new post-quantum (ML-KEM-768 + X25519) [age](https://github.com/FiloSottile/age) private key for `vault.key`.
 ```
 % dmh-cli crypt generate-age-key
-PrivateKey: AGE-SECRET-KEY-...
+PrivateKey: AGE-SECRET-KEY-PQ-1...
+```
+### rotate-vault-key
+Re-encrypt all secrets in `vault.file` with a new key. `vault` must be stopped, otherwise it will overwrite the rotated file. Keys can be passed with `DMH_VAULT_OLD_KEY`/`DMH_VAULT_NEW_KEY` env variables instead of flags.
+```
+% dmh-cli crypt rotate-vault-key --file vault.json --old-key AGE-SECRET-KEY-PQ-1... --new-key AGE-SECRET-KEY-PQ-1...
+Vault key rotated successfully, set vault.key in config to the new key
 ```

@@ -106,7 +106,7 @@ auth:
           - api:vault:alive:random-uuid-dont-copy
 vault:
   # key used to encrypt vault data at-rest - `dmh-cli crypt generate-age-key` to generate new private key
-  key: AGE-SECRET-KEY-1DM8K50X86KHCPQ3PPZ52PVLJLMGDCGMA0WMGD406SGLJ2JAN7R4S2GLM6W
+  key: AGE-SECRET-KEY-PQ-1HEAAQLYVV72ZMQTD8XDQ3UHMAU5479HLA5SXCQZWRSYXVAHSETDSKQHAZN
   file: /data/vault.json # where to save vault data
 # how to treat `Secret.ProcessAfter` - supported values 'minute', 'hour'.
 # `action.process_unit` should match between DMH and Vault.
@@ -133,7 +133,7 @@ auth:
           - api # covers both DMH and Vault endpoints
 vault:
   # key used to encrypt vault data at-rest - `dmh-cli crypt generate-age-key` to generate new private key
-  key: AGE-SECRET-KEY-1DM8K50X86KHCPQ3PPZ52PVLJLMGDCGMA0WMGD406SGLJ2JAN7R4S2GLM6W
+  key: AGE-SECRET-KEY-PQ-1HEAAQLYVV72ZMQTD8XDQ3UHMAU5479HLA5SXCQZWRSYXVAHSETDSKQHAZN
   file: /data/vault.json # where to save vault data
 state:
   file: /data/state.json # where to save dmh data

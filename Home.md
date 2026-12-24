@@ -3,12 +3,13 @@
 # Idea
 Dead-Man-Hand will execute pre-added actions when you will no longer be "available".
 
-**All actions are encrypted and when properly configured nobody will be able to get action details untill you are dead.**
+**All actions are encrypted and when properly configured nobody will be able to get action details until you are dead.**
 
 Main goal of `DMH` is to ensure that actions can be executed only when you are dead. And before that time, every action should be confidential - even for people who have access to `DMH`.
 
 # Features
 - Privacy focused - even with access to `DMH` you will not be able to see action details.
+- Post-quantum ready - actions and `vault` secrets are encrypted with hybrid post-quantum (ML-KEM-768 + X25519) keys.
 - Tested - almost 100% code covered by unit tests and integration tests.
 - Small footprint (less than 20MB of RAM needed)
 - Multiple action execution methods (`json_post`, `bulksms`, `mail`, `exec`)
@@ -18,7 +19,7 @@ Main goal of `DMH` is to ensure that actions can be executed only when you are d
 <img width="1023" alt="dmh-flow" src="https://github.com/user-attachments/assets/63a5a1a9-c692-4ade-a971-073b807653fe" />
 
 1. User creates action
-2. DMH encrypts action with [age](https://github.com/FiloSottile/age)
+2. DMH encrypts action with [age](https://github.com/FiloSottile/age) using unique post-quantum (ML-KEM-768 + X25519) private key
 3. DMH uploads encryption private key to Vault
 4. Vault encrypts private key with own key and saves it (Vault will `release` encryption private key when user will be considered dead)
 5. DMH saves encrypted action, discards plaintext action, discards private key (**from now, nobody is able to see unencrypted action, even DMH**)
@@ -47,7 +48,7 @@ The image runs as a non-root user (`uid:gid 1000:1000`). `/srv/dead-man-hand/dat
 
 # Execute plugins
 
-`DMH` is easly extensible and support below plugins:
+`DMH` is easily extensible and support below plugins:
 * `dummy` - log action message
 * `json_post` - send `HTTP` `POST` request
 * `mail` - send mail over `SMTP`
