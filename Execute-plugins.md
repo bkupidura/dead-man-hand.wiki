@@ -107,8 +107,9 @@ execute:
       denied_paths:
         - "/opt/dmh-scripts/wipe-everything.sh" # wipes the whole host, kept out even though it lives next to the allowed script
       max_timeout: 300
+      deny_inherit_env: true
 ```
-An entry is either an exact path, or a directory prefix ending in `/`. `max_timeout` (seconds) caps the per-action `timeout` below, defaults to 300 if unset.
+An entry is either an exact path, or a directory prefix ending in `/`. `max_timeout` (seconds) caps the per-action `timeout` below, defaults to 300 if unset. `deny_inherit_env: true` rejects actions with `inherit_env: true` - see `Security` page.
 
 ## Payload
 ```
@@ -122,7 +123,7 @@ An entry is either an exact path, or a directory prefix ending in `/`. `max_time
   "output_regex": "^disk wiped$"
 }
 ```
-`path` must be an absolute path. The process gets an empty environment unless `inherit_env: true` is set (`env` is then applied on top of DMH's own environment). `timeout` (seconds) is capped at `execute.plugin.exec.max_timeout` (see Config, defaults to 300).
+`path` must be an absolute path. The process starts with only the variables listed in `env`. With `inherit_env: true` it also gets all of DMH's own environment variables, including secrets passed to DMH as `DMH_*` variables (ex. `DMH_REMOTE_VAULT__TOKEN`). Admin can forbid `inherit_env: true` with `execute.plugin.exec.deny_inherit_env: true`. `timeout` (seconds) is capped at `execute.plugin.exec.max_timeout` (see Config, defaults to 300).
 
 ## CLI
 `dmh-cli action add --kind exec --process-after 10 --data '{"path": "/opt/dmh-scripts/wipe-disk.sh", "args": ["--disk", "/dev/sdb", "--confirm"], "timeout": 30, "exit_code": [0]}'`
