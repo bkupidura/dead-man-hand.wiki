@@ -45,7 +45,7 @@ Set `execute.plugin.exec.deny_inherit_env: true` unless your scripts need DMH's 
 
 # Use post-quantum encryption
 Actions and `vault` secrets are encrypted with hybrid post-quantum ML-KEM-768 + X25519 [age keys](https://github.com/FiloSottile/age#post-quantum-keys) (`AGE-SECRET-KEY-PQ-1...`). Data created by older `DMH` versions, or by `vault` configured with an X25519 `vault.key` (`AGE-SECRET-KEY-1...`), is protected by X25519 only - `DMH` and `vault` log a warning on start for each of them.
-- `vault.key` - generate a new key with `dmh-cli crypt generate-age-key`, stop `vault`, run `dmh-cli crypt rotate-vault-key --file <vault.file> --old-key <current vault.key> --new-key <new key>`, set `vault.key` to the new key and start `vault`.
+- `vault.key` - generate a new key with `dmh-cli crypt generate-age-key`, stop `vault`, run `dmh-cli vault rotate-key --file <vault.file> --old-key <current vault.key> --new-key <new key>`, set `vault.key` to the new key and start `vault`.
 - Actions - `DMH` can't re-encrypt existing actions. To protect them with post-quantum encryption, delete actions with `"encryption":{"kind":"X25519"}` in `dmh-cli action list` output (`dmh-cli action delete --uuid <uuid>`) and add them again.
 - After migration remove old copies (backups, snapshots) of `DMH` state and `vault` files.
 

@@ -115,9 +115,23 @@ Generate a new post-quantum (ML-KEM-768 + X25519) [age](https://github.com/FiloS
 % dmh-cli crypt generate-age-key
 PrivateKey: AGE-SECRET-KEY-PQ-1...
 ```
-### rotate-vault-key
-Re-encrypt all secrets in `vault.file` with a new key. `vault` must be stopped, otherwise it will overwrite the rotated file. Keys can be passed with `DMH_VAULT_OLD_KEY`/`DMH_VAULT_NEW_KEY` env variables instead of flags.
+## vault subcommand
+Maintenance of `vault.file`. Runs directly on the file, `vault` must be stopped, otherwise it will overwrite the modified file.
+
+### rotate-key
+Re-encrypt all secrets in `vault.file` with a new key. Keys can be passed with `DMH_VAULT_OLD_KEY`/`DMH_VAULT_NEW_KEY` env variables instead of flags.
 ```
-% dmh-cli crypt rotate-vault-key --file vault.json --old-key AGE-SECRET-KEY-PQ-1... --new-key AGE-SECRET-KEY-PQ-1...
+% dmh-cli vault rotate-key --file vault.json --old-key AGE-SECRET-KEY-PQ-1... --new-key AGE-SECRET-KEY-PQ-1...
 Vault key rotated successfully, set vault.key in config to the new key
+```
+### purge-secret
+Purge secrets from `vault.file`, even when they are not released yet (`vault` API allows to delete only released secrets). Secret UUID is the same as action UUID (`dmh-cli action list`), client UUID is `remote_vault.client_uuid` from `DMH` config. `--uuid` can be repeated, nothing is purged when any of the secrets is missing. Vault key is not needed, secrets are not decrypted.
+```
+% dmh-cli vault purge-secret --file vault.json --client-uuid <client-uuid> --uuid <secret-uuid> --uuid <secret-uuid>
+Vault secrets purged successfully
+```
+Secrets of actions already deleted from `DMH` are not listed by `dmh-cli action list`, compare secrets stored in `vault.file` with actions stored in `DMH`:
+```
+% jq -r '.["<client-uuid>"].secrets | keys[]' vault.json
+% dmh-cli action ls | jq -r '.[].uuid'
 ```
