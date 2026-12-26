@@ -43,6 +43,11 @@ Set `execute.plugin.exec.deny_inherit_env: true` unless your scripts need DMH's 
 
 **WHY**: An action with `inherit_env: true` passes DMH's own environment to the process. When DMH is configured with `DMH_*` environment variables, this includes secrets like `remote_vault.token` or `auth.signed_url.secret`, so every allowed binary (and anything it runs) can read them.
 
+# Deny `env` for the `exec` plugin
+Set `execute.plugin.exec.deny_env: true` when you rely on `allowed_paths`/`denied_paths`, and pass input to your scripts with `args` instead.
+
+**WHY**: Action `env` is set by whoever creates or tests the action, and many interpreters run code taken from environment variables before the script itself starts (ex. `BASH_ENV` for bash, `PERL5OPT`/`PERL5DB` for perl, `NODE_OPTIONS` for node, `LD_PRELOAD` for any dynamically linked binary). With `env` allowed, every allowlisted script becomes a way to run arbitrary commands, so the allow/deny lists stop restricting what can run.
+
 # Use post-quantum encryption
 Actions and `vault` secrets are encrypted with hybrid post-quantum ML-KEM-768 + X25519 [age keys](https://github.com/FiloSottile/age#post-quantum-keys) (`AGE-SECRET-KEY-PQ-1...`). Data created by older `DMH` versions, or by `vault` configured with an X25519 `vault.key` (`AGE-SECRET-KEY-1...`), is protected by X25519 only - `DMH` and `vault` log a warning on start for each of them.
 - `vault.key` - generate a new key with `dmh-cli crypt generate-age-key`, stop `vault`, run `dmh-cli vault rotate-key --file <vault.file> --old-key <current vault.key> --new-key <new key>`, set `vault.key` to the new key and start `vault`.
